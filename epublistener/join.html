@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Open Shared Set — EPUB Listener</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="brand"><a href="/">eightshoes.org</a></p>
+      <h1>Shared Notes &amp; Vocab Set</h1>
+      <p class="lead">Open this invite link in EPUB Listener to add the shared set.</p>
+    </header>
+
+    <section id="valid-panel" class="card hidden">
+      <h2 id="set-title">Shared Set</h2>
+      <p>File: <code id="set-file"></code></p>
+      <p>
+        Tap below to open EPUB Listener and select this shared file from your Google Drive
+        <strong>Shared with me</strong> list.
+      </p>
+      <div class="actions">
+        <a id="open-app-link" class="button" href="#">Open in EPUB Listener</a>
+      </div>
+      <h2>If the app did not open automatically</h2>
+      <ul>
+        <li><strong>Android:</strong> Open this link directly from your invite message (or Chrome) on a device with EPUB Listener installed.</li>
+        <li><strong>macOS:</strong> Click <em>Open in EPUB Listener</em> above and allow your browser to launch the app.</li>
+      </ul>
+    </section>
+
+    <section id="invalid-panel" class="notice hidden">
+      <h2>Invalid or Incomplete Invite Link</h2>
+      <p>
+        This link is missing a valid <code>.elset.json</code> set filename. Ask the sender
+        to share the invite link again from inside EPUB Listener.
+      </p>
+    </section>
+
+    <noscript>
+      <section class="notice">
+        <h2>JavaScript Required</h2>
+        <p>
+          Enable JavaScript to prepare the app launch link, or open the shared
+          <code>.elset.json</code> file directly inside EPUB Listener.
+        </p>
+      </section>
+    </noscript>
+
+    <footer>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="./join.js"></script>
+</body>
+</html>

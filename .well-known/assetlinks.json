@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.eightshoes.epublistener",
+      "sha256_cert_fingerprints": [
+        "FE:68:AB:6C:1B:DE:86:61:2F:DB:5E:1D:64:32:C6:C3:4D:EA:20:1B:8C:05:2A:8C:49:00:39:DC:74:61:31:20"
+      ]
+    }
+  }
+]
