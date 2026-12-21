@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var FILE_PATTERN = /^[A-Za-z0-9._-]{1,160}\.elset\.json$/;
+  var FILE_PATTERN = /^[\p{L}\p{N}._-]{1,160}\.elset\.json$/u;
   var MAX_NAME_LEN = 120;
 
   var validPanel = document.getElementById("valid-panel");
@@ -27,7 +27,7 @@
   var params = new URLSearchParams(window.location.search);
   var rawFile = params.get("file") || "";
 
-  if (!FILE_PATTERN.test(rawFile) || rawFile.indexOf("..") !== -1) {
+  if (!FILE_PATTERN.test(rawFile) || rawFile.indexOf("..") !== -1 || rawFile.charAt(0) === ".") {
     showInvalid();
     return;
   }
