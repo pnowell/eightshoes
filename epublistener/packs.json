@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "releaseTag": "data-packs-v1",
+  "packs": {
+    "kokoro-core": {
+      "version": 1,
+      "url": "https://github.com/pnowell/eightshoes/releases/download/data-packs-v1/kokoro-core.zip",
+      "sha256": "5993a70b4ca9dfe50f56b9f379fa8978725491711b9d751999849973e589f8fd",
+      "downloadBytes": 330686756,
+      "installedBytes": 366503877
+    },
+    "sudachi-ja": {
+      "version": 1,
+      "url": "https://github.com/pnowell/eightshoes/releases/download/data-packs-v1/sudachi-ja.zip",
+      "sha256": "a027669ca4cb4270126fe435a77e0767c668c595a0b2a28009a7a478d5e8d07c",
+      "downloadBytes": 42476420,
+      "installedBytes": 115306595
+    },
+    "ja-voices": {
+      "version": 1,
+      "url": "https://github.com/pnowell/eightshoes/releases/download/data-packs-v1/ja-voices.zip",
+      "sha256": "d15a13472aba3684030a31dfb91183156139dac689f7f75a9dd2043c9e256783",
+      "downloadBytes": 610603,
+      "installedBytes": 643829
+    },
+    "dict-en": {
+      "version": 1,
+      "url": "https://github.com/pnowell/eightshoes/releases/download/data-packs-v1/dict-en.zip",
+      "sha256": "db3c8d4c31dfb7d4d740d3495ac8843a839dc18cef53a1e13674187c87c1f0fd",
+      "downloadBytes": 22804086,
+      "installedBytes": 36306944
+    },
+    "dict-ja-en": {
+      "version": 1,
+      "url": "https://github.com/pnowell/eightshoes/releases/download/data-packs-v1/dict-ja-en.zip",
+      "sha256": "18cf7a9da7e80d75f15badaf944eee57fa6a6cbd6a70d016d1e32c62d82ad016",
+      "downloadBytes": 14031923,
+      "installedBytes": 24326144
+    }
+  }
+}
