@@ -54,6 +54,46 @@ body.home {
   padding: 2rem 1.25rem;
 }
 
+body.picker-page {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+}
+
+body.picker-page .container {
+  width: 100%;
+  max-width: 560px;
+  padding: 0.75rem 0.5rem 1.25rem;
+}
+
+body.picker-page header {
+  margin-bottom: 1rem;
+}
+
+body.picker-page h1 {
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
+}
+
+body.picker-page .lead {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+body.picker-page .card,
+body.picker-page .notice {
+  margin: 0.75rem 0;
+  padding: 1rem;
+}
+
+body.picker-page footer {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+}
+
 .home-stage {
   width: 100%;
   max-width: 820px;

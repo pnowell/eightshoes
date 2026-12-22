@@ -26,7 +26,10 @@
     loadingPanel.classList.add("hidden");
     errorText.textContent = message;
     errorPanel.classList.remove("hidden");
+    window.scrollTo(0, 0);
   }
+
+  window.scrollTo(0, 0);
 
   function sanitizeQuery(raw) {
     if (typeof raw !== "string") {
@@ -114,20 +117,15 @@
     reopenButton.classList.remove("hidden");
     cancelButton.classList.remove("hidden");
 
-    var sharedView = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS)
-      .setOwnedByMe(false)
-      .setIncludeFolders(false)
-      .setMimeTypes("application/json");
-    if (prefilterQuery) {
-      sharedView.setQuery(prefilterQuery);
-    }
+    var pickerWidth = Math.max(300, Math.min(window.innerWidth || 640, 1050));
+    var pickerHeight = Math.max(420, Math.min(window.innerHeight || 640, 680));
 
     var builder = new window.google.picker.PickerBuilder()
       .setOAuthToken(oauthToken)
       .setDeveloperKey(apiKey)
       .setAppId(appId)
       .setOrigin(window.location.origin)
-      .addView(sharedView)
+      .setSize(pickerWidth, pickerHeight)
       .setCallback(function (data) {
         var action = data && data[window.google.picker.Response.ACTION];
         if (action === window.google.picker.Action.PICKED) {
@@ -148,15 +146,43 @@
         }
       });
 
+    if (prefilterQuery) {
+      var matchingView = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS)
+        .setOwnedByMe(false)
+        .setIncludeFolders(false)
+        .setMimeTypes("application/json")
+        .setMode(window.google.picker.DocsViewMode.LIST)
+        .setQuery(prefilterQuery);
+      if (typeof matchingView.setLabel === "function") {
+        matchingView.setLabel("Matching Set");
+      }
+      builder.addView(matchingView);
+    }
+
+    var allSharedView = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS)
+      .setOwnedByMe(false)
+      .setIncludeFolders(false)
+      .setMimeTypes("application/json")
+      .setMode(window.google.picker.DocsViewMode.LIST);
+    if (typeof allSharedView.setLabel === "function") {
+      allSharedView.setLabel("Shared with me");
+    }
+    builder.addView(allSharedView);
+
     if (!prefilterQuery) {
       var myDriveView = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS)
         .setIncludeFolders(false)
-        .setMimeTypes("application/json");
+        .setMimeTypes("application/json")
+        .setMode(window.google.picker.DocsViewMode.LIST);
+      if (typeof myDriveView.setLabel === "function") {
+        myDriveView.setLabel("My Drive");
+      }
       builder.addView(myDriveView);
     }
 
     var picker = builder.build();
     picker.setVisible(true);
+    window.scrollTo(0, 0);
   }
 
   reopenButton.addEventListener("click", openPicker);
