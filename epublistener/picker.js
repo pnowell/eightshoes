@@ -2,7 +2,7 @@
   "use strict";
 
   var LOOPBACK_CB_PATTERN = /^http:\/\/127\.0\.0\.1:[0-9]{2,5}\/picker-callback$/;
-  var APP_CB_PATTERN = /^epublistener:\/\/picker-callback$/;
+  var APP_CB_PATTERN = /^epublistener(?:-dev)?:\/\/picker-callback$/;
   var APP_ID_PATTERN = /^[0-9]{4,24}$/;
   var STATE_PATTERN = /^[A-Za-z0-9._~-]{12,128}$/;
   var MAX_QUERY_LEN = 180;
