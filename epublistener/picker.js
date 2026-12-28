@@ -9,11 +9,104 @@
 
   var loadingPanel = document.getElementById("loading-panel");
   var errorPanel = document.getElementById("error-panel");
+  var pageHeading = document.getElementById("page-heading");
+  var pageLead = document.getElementById("page-lead");
+  var loadingHeading = document.getElementById("loading-heading");
   var statusText = document.getElementById("status-text");
   var queryHint = document.getElementById("query-hint");
+  var errorHeading = document.getElementById("error-heading");
   var errorText = document.getElementById("error-text");
+  var errorHint = document.getElementById("error-hint");
+  var privacyLink = document.getElementById("privacy-link");
   var reopenButton = document.getElementById("reopen-button");
   var cancelButton = document.getElementById("cancel-button");
+
+  var STRINGS = {
+    en: {
+      docTitle: "EPUB Listener — Select Shared Set",
+      pageHeading: "Select Shared Set",
+      pageLeadPrefix: "Choose a shared ",
+      pageLeadSuffix: " file in Google Drive to grant EPUB Listener access.",
+      loadingHeading: "Opening Google Drive Picker\u2026",
+      loadingStatus: "Loading Google Drive file selector.",
+      reopen: "Reopen Picker",
+      cancel: "Cancel",
+      errorHeading: "Unable to Open Google Drive Picker",
+      errorHint: "Return to EPUB Listener and try again.",
+      privacy: "Privacy Policy",
+      filteringFor: "Filtering for: ",
+      selectAndConfirm: "Select the shared .elset.json file and confirm.",
+      errInvalidCallback: "Invalid callback destination.",
+      errMissingToken: "Missing or invalid Google authorization token.",
+      errMissingApiKey: "Missing or invalid Google Picker API key.",
+      errMissingAppId: "Missing or invalid Google Cloud project number.",
+      errMissingState: "Missing or invalid request state token.",
+      errLoadFailed: "Google Picker failed to load. Check your network connection and try again.",
+      errNoFile: "No file was returned by Google Picker.",
+      errInitFailed: "Google Picker library failed to initialize.",
+      errTimeout: "Timed out loading Google Picker.",
+      errGapiScript: "Google API script could not be loaded.",
+      viewMatching: "Matching Set",
+      viewShared: "Shared with me",
+      viewMyDrive: "My Drive"
+    },
+    ja: {
+      docTitle: "EPUB Listener — 共有セットを選択",
+      pageHeading: "共有セットを選択",
+      pageLeadPrefix: "Google ドライブで共有された ",
+      pageLeadSuffix: " ファイルを選択して、EPUB Listener にアクセスを許可してください。",
+      loadingHeading: "Google ドライブの選択画面を開いています\u2026",
+      loadingStatus: "ファイル選択画面を読み込んでいます。",
+      reopen: "選択画面を開き直す",
+      cancel: "キャンセル",
+      errorHeading: "Google ドライブの選択画面を開けません",
+      errorHint: "EPUB Listener に戻って、もう一度お試しください。",
+      privacy: "プライバシーポリシー",
+      filteringFor: "絞り込み: ",
+      selectAndConfirm: "共有された .elset.json ファイルを選択して確定してください。",
+      errInvalidCallback: "戻り先のURLが正しくありません。",
+      errMissingToken: "Google 認証トークンが無効か、見つかりません。",
+      errMissingApiKey: "Google Picker API キーが無効か、見つかりません。",
+      errMissingAppId: "Google Cloud プロジェクト番号が無効か、見つかりません。",
+      errMissingState: "リクエスト状態トークンが無効か、見つかりません。",
+      errLoadFailed: "Google Picker を読み込めませんでした。通信状況を確認して再度お試しください。",
+      errNoFile: "Google Picker からファイルが返されませんでした。",
+      errInitFailed: "Google Picker の初期化に失敗しました。",
+      errTimeout: "Google Picker の読み込みがタイムアウトしました。",
+      errGapiScript: "Google API スクリプトを読み込めませんでした。",
+      viewMatching: "一致するセット",
+      viewShared: "共有アイテム",
+      viewMyDrive: "マイドライブ"
+    }
+  };
+
+  function resolveLang(explicitLang) {
+    var candidate = (explicitLang || navigator.language || "en").toLowerCase();
+    return candidate.indexOf("ja") === 0 ? "ja" : "en";
+  }
+
+  function applyLocaleStrings(lang) {
+    var t = STRINGS[lang] || STRINGS.en;
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+    if (pageHeading) pageHeading.textContent = t.pageHeading;
+    if (pageLead) {
+      pageLead.textContent = "";
+      pageLead.appendChild(document.createTextNode(t.pageLeadPrefix));
+      var codeEl = document.createElement("code");
+      codeEl.textContent = ".elset.json";
+      pageLead.appendChild(codeEl);
+      pageLead.appendChild(document.createTextNode(t.pageLeadSuffix));
+    }
+    if (loadingHeading) loadingHeading.textContent = t.loadingHeading;
+    if (statusText) statusText.textContent = t.loadingStatus;
+    if (reopenButton) reopenButton.textContent = t.reopen;
+    if (cancelButton) cancelButton.textContent = t.cancel;
+    if (errorHeading) errorHeading.textContent = t.errorHeading;
+    if (errorHint) errorHint.textContent = t.errorHint;
+    if (privacyLink) privacyLink.textContent = t.privacy;
+    return t;
+  }
 
   // Capture parameters strictly from the URL #fragment (never sent to GitHub Pages).
   var rawHash = window.location.hash ? window.location.hash.slice(1) : "";
@@ -46,6 +139,9 @@
   var params = new URLSearchParams(rawHash);
   rawHash = "";
 
+  var lang = resolveLang(params.get("lang") || "");
+  var t = applyLocaleStrings(lang);
+
   var oauthToken = params.get("token") || "";
   var apiKey = params.get("apiKey") || "";
   var appId = params.get("appId") || "";
@@ -55,32 +151,32 @@
 
   if (!isValidCallback(callbackUrl)) {
     oauthToken = null;
-    showError("Invalid callback destination.");
+    showError(t.errInvalidCallback);
     return;
   }
   if (!oauthToken || oauthToken.length < 16 || oauthToken.length > 4096) {
     oauthToken = null;
-    showError("Missing or invalid Google authorization token.");
+    showError(t.errMissingToken);
     return;
   }
   if (!apiKey || apiKey.length < 10 || apiKey.length > 256) {
     oauthToken = null;
-    showError("Missing or invalid Google Picker API key.");
+    showError(t.errMissingApiKey);
     return;
   }
   if (!APP_ID_PATTERN.test(appId)) {
     oauthToken = null;
-    showError("Missing or invalid Google Cloud project number.");
+    showError(t.errMissingAppId);
     return;
   }
   if (!STATE_PATTERN.test(state)) {
     oauthToken = null;
-    showError("Missing or invalid request state token.");
+    showError(t.errMissingState);
     return;
   }
 
   if (prefilterQuery) {
-    queryHint.textContent = "Filtering for: " + prefilterQuery;
+    queryHint.textContent = t.filteringFor + prefilterQuery;
     queryHint.classList.remove("hidden");
   }
 
@@ -110,10 +206,10 @@
 
   function openPicker() {
     if (!oauthToken || !window.google || !window.google.picker) {
-      showError("Google Picker failed to load. Check your network connection and try again.");
+      showError(t.errLoadFailed);
       return;
     }
-    statusText.textContent = "Select the shared .elset.json file and confirm.";
+    statusText.textContent = t.selectAndConfirm;
     reopenButton.classList.remove("hidden");
     cancelButton.classList.remove("hidden");
 
@@ -124,6 +220,7 @@
       .setOAuthToken(oauthToken)
       .setDeveloperKey(apiKey)
       .setAppId(appId)
+      .setLocale(lang)
       .setOrigin(window.location.origin)
       .setSize(pickerWidth, pickerHeight)
       .setCallback(function (data) {
@@ -134,7 +231,7 @@
           var fileId = first && first[window.google.picker.Document.ID];
           var fileName = first && first[window.google.picker.Document.NAME];
           if (!fileId) {
-            showError("No file was returned by Google Picker.");
+            showError(t.errNoFile);
             return;
           }
           redirectWithResult({
@@ -154,7 +251,7 @@
         .setMode(window.google.picker.DocsViewMode.LIST)
         .setQuery(prefilterQuery);
       if (typeof matchingView.setLabel === "function") {
-        matchingView.setLabel("Matching Set");
+        matchingView.setLabel(t.viewMatching);
       }
       builder.addView(matchingView);
     }
@@ -165,7 +262,7 @@
       .setMimeTypes("application/json")
       .setMode(window.google.picker.DocsViewMode.LIST);
     if (typeof allSharedView.setLabel === "function") {
-      allSharedView.setLabel("Shared with me");
+      allSharedView.setLabel(t.viewShared);
     }
     builder.addView(allSharedView);
 
@@ -175,7 +272,7 @@
         .setMimeTypes("application/json")
         .setMode(window.google.picker.DocsViewMode.LIST);
       if (typeof myDriveView.setLabel === "function") {
-        myDriveView.setLabel("My Drive");
+        myDriveView.setLabel(t.viewMyDrive);
       }
       builder.addView(myDriveView);
     }
@@ -193,17 +290,17 @@
       window.gapi.load("picker", {
         callback: openPicker,
         onerror: function () {
-          showError("Google Picker library failed to initialize.");
+          showError(t.errInitFailed);
         },
         timeout: 15000,
         ontimeout: function () {
-          showError("Timed out loading Google Picker.");
+          showError(t.errTimeout);
         }
       });
       return;
     }
     if (attempt >= 40) {
-      showError("Google API script could not be loaded.");
+      showError(t.errGapiScript);
       return;
     }
     window.setTimeout(function () {

@@ -36,6 +36,13 @@
       "sha256": "18cf7a9da7e80d75f15badaf944eee57fa6a6cbd6a70d016d1e32c62d82ad016",
       "downloadBytes": 14031923,
       "installedBytes": 24326144
+    },
+    "dict-ja-ja": {
+      "version": 1,
+      "url": "https://github.com/pnowell/eightshoes/releases/download/data-packs-v1/dict-ja-ja.zip",
+      "sha256": "b436a8d5c88f5bd7a4687ee54e7f94e4cf07c7246648ec5fd6c91a9b4cd5d3e8",
+      "downloadBytes": 7048287,
+      "installedBytes": 9957376
     }
   }
 }

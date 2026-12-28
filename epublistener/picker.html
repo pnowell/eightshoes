@@ -13,12 +13,12 @@
   <main class="container">
     <header>
       <p class="brand">EPUB Listener</p>
-      <h1>Select Shared Set</h1>
-      <p class="lead">Choose a shared <code>.elset.json</code> file in Google Drive to grant EPUB Listener access.</p>
+      <h1 id="page-heading">Select Shared Set</h1>
+      <p id="page-lead" class="lead">Choose a shared <code>.elset.json</code> file in Google Drive to grant EPUB Listener access.</p>
     </header>
 
     <section id="loading-panel" class="card">
-      <h2>Opening Google Drive Picker&hellip;</h2>
+      <h2 id="loading-heading">Opening Google Drive Picker&hellip;</h2>
       <p id="status-text">Loading Google Drive file selector.</p>
       <p id="query-hint" class="hidden"></p>
       <div class="actions">
@@ -28,21 +28,21 @@
     </section>
 
     <section id="error-panel" class="notice hidden">
-      <h2>Unable to Open Google Drive Picker</h2>
+      <h2 id="error-heading">Unable to Open Google Drive Picker</h2>
       <p id="error-text">Missing or invalid launch parameters.</p>
-      <p>Return to EPUB Listener and try again.</p>
+      <p id="error-hint">Return to EPUB Listener and try again.</p>
     </section>
 
     <noscript>
       <section class="notice">
-        <h2>JavaScript Required</h2>
-        <p>Enable JavaScript to use the Google Drive file picker.</p>
+        <h2>JavaScript Required / JavaScriptが必要です</h2>
+        <p>Enable JavaScript to use the Google Drive file picker. / Google ドライブのファイル選択画面を利用するにはJavaScriptを有効にしてください。</p>
       </section>
     </noscript>
 
     <footer>
       <nav>
-        <a href="/privacy.html">Privacy Policy</a>
+        <a id="privacy-link" href="/privacy.html">Privacy Policy</a>
       </nav>
     </footer>
   </main>
