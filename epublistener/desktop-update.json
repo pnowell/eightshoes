@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "version": "1.3.0",
+  "buildNumber": 4,
+  "publishedAt": "2026-12-31T11:30:00Z",
+  "minMacOsVersion": "12.0",
+  "releasePageUrl": "https://github.com/pnowell/eightshoes/releases/tag/desktop-v1.3.0",
+  "artifacts": {
+    "macosUniversal": {
+      "url": "https://github.com/pnowell/eightshoes/releases/download/desktop-v1.3.0/EPUB-Listener-1.3.0-macos-universal.dmg",
+      "sha256": "70000b0a948f72cbe5235c9625fb40ccba2b5a86a3401161d4e0892876e1c5f1",
+      "sizeBytes": 172045824
+    }
+  },
+  "releaseNotes": {
+    "en": "• Standalone Universal macOS installer (Apple Silicon & Intel)\n• Built-in update checker with SHA-256 verification and Install & Restart\n• POS-aware dictionary ranking, 3-level vocab starring & gloss pinning\n• Google Drive auto-sync, Japanese UI localization, and offline JA→JA dictionary",
+    "ja": "• Apple Silicon / Intel 両対応のユニバーサル macOS インストーラ\n• SHA-256 検証付きの自動アップデート確認およびワンクリック更新に対応\n• 品詞を考慮した辞書検索、見出し語・意味ごとのピン留めと例文表示\n• Google ドライブ自動同期、日本語UI、オフライン国語辞典に対応"
+  }
+}
